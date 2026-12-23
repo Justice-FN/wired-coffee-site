@@ -26,6 +26,20 @@ function toCents(amount) {
   return Math.round(amount * 100);
 }
 
+// Holidays we are closed, by date in Cortez. Keep in step with CLOSED_DATES in
+// index.html. Checked here too so a page left open cannot charge a card.
+const CLOSED_DATES = {
+  '2026-12-25': 'Christmas Day',
+  '2027-01-01': "New Year's Day"
+};
+function holidayToday() {
+  const parts = {};
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+  return CLOSED_DATES[parts.year + '-' + parts.month + '-' + parts.day] || '';
+}
+
 // Helper: build a clean JSON response.
 // CORS is locked to the site's own origin — the checkout runs same-origin, so
 // nothing else legitimately calls this from a browser.
@@ -124,6 +138,12 @@ exports.handler = async function(event) {
   // CORS preflight
   if (event.httpMethod === 'OPTIONS') return json(200, {});
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
+
+  // Closed for a holiday: refuse before anything reaches Square
+  const holiday = holidayToday();
+  if (holiday) {
+    return json(403, { error: "We're closed today for " + holiday + '. Your card was not charged.' });
+  }
 
   // Validate required env vars
   const accessToken = process.env.SQUARE_ACCESS_TOKEN;
