@@ -264,6 +264,17 @@ section{padding:130px 0;position:relative}
 .mrow.szopen .msizes{display:flex}
 .msz{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;border:1.5px solid rgba(76,26,5,.3);background:rgba(255,255,255,.55);color:var(--espresso);padding:8px 14px;cursor:pointer;transition:.18s;border-radius:2px}
 .msz:hover{border-color:var(--blue);color:var(--blue)}
+.mopts{display:none;margin-top:12px;padding:16px;background:rgba(255,255,255,.4);border:1.5px solid rgba(76,26,5,.16);border-radius:2px;cursor:default}
+.mrow.szopen .mopts{display:block}
+.mog{border:0;margin:0 0 14px;min-width:0}
+.mog legend{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--espresso);margin-bottom:7px;padding:0}
+.mog.need legend{color:#a3270f}
+.mog div{display:flex;gap:8px;flex-wrap:wrap}
+.mopts .msz{min-height:40px}
+.mopts .msz.on{background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
+.mopts .msz:disabled{opacity:.35;cursor:not-allowed}
+.moadd{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;background:var(--blue);color:#04121c;border:0;border-radius:2px;padding:14px 20px;width:100%;cursor:pointer}
+.moadd.wait{background:rgba(76,26,5,.14);color:var(--espresso)}
 .mcat h3{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);border-bottom:2px solid rgba(31,154,214,.4);padding-bottom:9px;margin:22px 0 8px}
 .mcat:first-child h3{margin-top:0}
 .mrow{padding:8px 0;border-bottom:1px solid rgba(76,26,5,.08);cursor:pointer}
@@ -305,7 +316,7 @@ section{padding:130px 0;position:relative}
   #printHead .ph-l{font-family:var(--disp);font-size:15pt;color:#1a0f08}
   #printHead .ph-s{font-family:var(--mono);font-size:8pt;color:#4c1a05;margin-top:4px}
   .menu-cols{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 34px!important;max-width:none!important}
-  .mtabs,.madd,.msizes{display:none!important}
+  .mtabs,.madd,.msizes,.mopts{display:none!important}
   .mcat.off{display:block!important}
   .mcat h3{color:#1F9AD6!important}
   .mcat,.mrow,.miy-card{break-inside:avoid}
@@ -1224,8 +1235,8 @@ var MENU=[
  {c:'&#9889; Sippers',items:[['Tea','2 / 3 / 4','Navajo, black, or green','Hot/Iced &middot; Power Hour pick'],['Matcha','4 / 5 / 6','Whisked matcha','Hot/Iced'],['Chai','4 / 5 / 6','Spiced black tea + milk','Hot/Iced'],['Dirty Chai','5 / 6 / 7','Chai latte + 1 espresso shot','12/16/20oz'],['London Fog','4 / 5 / 6','Earl Grey + vanilla + steamed milk','Hot/Iced'],['Hot Chocolate','3 / 4 / 5','Rich chocolate + steamed milk','Hot/Iced'],['Steamer','2.5 / 3.5 / 4.5','Steamed milk + your choice of syrup','Tell us the syrup in your order notes'],['Lemonade','2.5 / 3 / 3.5','Classic lemonade','12/16/20oz &middot; Power Hour pick'],['Prickly Pear Lemonade','3 / 4 / 5','Lemonade + prickly pear','12/16/20oz'],['Soda','2.5','Assorted','Power Hour pick'],['Rize Fuel Energy','2.5','16oz can','Grab &amp; go']]},
  {c:'&#9889; Smoothies',items:[['Circuit Berry','5.5 / 6.5 / 7.5','Strawberry + blueberry + raspberry + banana','Dairy-free on request'],['Maker Mango','5.5 / 6.5 / 7.5','Mango + pineapple + peach','Dairy-free on request'],['Pink Prototype','5.5 / 6.5 / 7.5','Strawberry + banana','Dairy-free on request'],['Peach Paradise','5.5 / 6.5 / 7.5','Peach + mango + orange','Dairy-free on request'],['Green Machine','5.5 / 6.5 / 7.5','Spinach + mango + pineapple + banana','Dairy-free on request'],['Java Jolt','6 / 7 / 8','Espresso + banana + chocolate + peanut butter','The caffeinated one']]},
  {c:'&#9889; Pizza',items:[['Cheese','3.5 / 13','Slice or 16&quot; whole','Power Hour pick (slice)'],['Pepperoni','4 / 15','Slice or 16&quot; whole','Slice or whole'],['Specialty','5 / 18','Ask what today&rsquo;s is','Slice or 16&quot; whole']]},
- {c:'&#9889; Bagels &amp; Bakery',items:[['Bagel &amp; Cream Cheese','3.5','Fresh bagel + cream cheese','Toasted'],['Breakfast Bagel','6.5','Egg + cheese + bacon or sausage','The morning fix'],['Double Chocolate Espresso Cookie','3','Baked fresh','Has espresso in it'],['Chocolate Chip Cookie','3','Baked fresh','A classic'],['Cinnamon Roll','1.5 / 3','Warm, with icing','Mini / Medium',['Mini','Medium']],['Snickerdoodle Cookie','1.5','Cinnamon sugar cookie','Grab &amp; go'],['Banana Chocolate Chunk Muffin','3','Banana + chocolate chunks','Grab &amp; go'],['Cinnamon Sugar &amp; Apple Muffin','3','Apple + cinnamon sugar','Grab &amp; go'],['Strawberry Cheese Strudel Stick','2','Strawberry + cheese filling','Grab &amp; go']]},
- {c:'&#9889; Combos',items:[['Maker&rsquo;s Lunch','10','2 pizza slices + 16oz drink','House brew, iced tea, soda, or lemonade'],['Jump Start','8','Breakfast bagel + 12oz house brew or tea','The opener'],['Quick Byte','5','Bagel &amp; cream cheese + 12oz house brew or tea','In and out'],['Roll &amp; Brew','4 / 5 / 5 / 6','Cinnamon roll + 12oz house brew or latte','Mini or medium roll &middot; latte +$1',['Mini + house brew','Medium + house brew','Mini + latte','Medium + latte']]]}];
+ {c:'&#9889; Bagels &amp; Bakery',items:[['Bagel &amp; Cream Cheese','3.5','Fresh bagel + cream cheese','Toasted'],['Breakfast Bagel','6.5','Egg + cheese + bacon or sausage','The morning fix &middot; green chili +$1'],['Double Chocolate Espresso Cookie','3','Baked fresh','Has espresso in it'],['Chocolate Chip Cookie','3','Baked fresh','A classic'],['Cinnamon Roll','1.5 / 3','Warm, with icing','Mini / Medium',['Mini','Medium']],['Snickerdoodle Cookie','1.5','Cinnamon sugar cookie','Grab &amp; go'],['Banana Chocolate Chunk Muffin','3','Banana + chocolate chunks','Grab &amp; go'],['Cinnamon Sugar &amp; Apple Muffin','3','Apple + cinnamon sugar','Grab &amp; go'],['Strawberry Cheese Strudel Stick','2','Strawberry + cheese filling','Grab &amp; go']]},
+ {c:'&#9889; Combos',items:[['Maker&rsquo;s Lunch','10','2 pizza slices + 16oz drink','House brew, iced tea, soda, or lemonade &middot; 20oz +$1'],['Jump Start','8','Breakfast bagel + 12oz house brew, tea or hot chocolate','Upgrade the drink or size when you add it'],['Quick Byte','5','Bagel &amp; cream cheese + 12oz house brew, tea or hot chocolate','Upgrade the drink or size when you add it'],['Roll &amp; Brew','4 / 5','Mini or medium cinnamon roll + 12oz house brew','Latte +$1 &middot; 16oz +$1 &middot; 20oz +$2',['Mini','Medium']]]}];
 var menuCat=0;
 function menuPlain(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;}
 function priceDisp(v){return v%1===0?String(v):v.toFixed(2);}
@@ -1237,6 +1248,64 @@ function sizesFor(catName,it){
  if(catName.indexOf('Pizza')>-1)return [['Slice',ps[0]],['16&quot; whole',ps[1]]];
  var lb=['12 oz','16 oz','20 oz'];
  return ps.map(function(p,i){return [lb[i]||'',p];});
+}
+/* Items the register asks questions about. Prices mirror the Square option lists.
+   req: the customer has to pick. Otherwise the first choice is preselected.
+   A drink's third slot locks its temperature. */
+var DRINK_OPTS=[['House Brew',0],['Tea',0],['Hot Chocolate',0],['Americano',.5],['Latte',1],['Cappuccino',1,'hot'],['Chai',1],['Cold Brew',1,'iced'],['Diné Toddy',1,'hot'],['Mocha',1.5]];
+var G_MEAT={k:'meat',n:'Meat',req:1,o:[['Bacon',0],['Sausage',0]]},
+ G_CHILI={k:'chili',n:'Green chili',o:[['None',0],['Add green chili',1]]},
+ G_DRINK={k:'drink',n:'Drink',req:1,o:DRINK_OPTS},
+ G_SIZE={k:'size',n:'Drink size',o:[['12oz',0],['16oz',1],['20oz',2]]},
+ G_TEMP={k:'temp',n:'Hot or iced',o:[['Hot',0],['Iced',0]]},
+ G_MILK={k:'milk',n:'Milk',o:[['As usual',0],['Whole Milk',0],["Half n' Half",.5],['Almond Milk',.5],['Oat Milk',.5],['Soy',.5]]},
+ SLICES=[['Cheese',0],['Pepperoni',0],['Specialty',0]];
+var OPTS={
+ 'Breakfast Bagel':{base:6.5,g:[G_MEAT,G_CHILI]},
+ 'Jump Start':{base:8,g:[G_MEAT,G_CHILI,G_DRINK,G_SIZE,G_TEMP,G_MILK]},
+ 'Quick Byte':{base:5,g:[G_DRINK,G_SIZE,G_TEMP,G_MILK]},
+ 'Maker’s Lunch':{base:10,g:[{k:'s1',n:'First slice',req:1,o:SLICES},{k:'s2',n:'Second slice',req:1,o:SLICES},{k:'drink',n:'Drink',req:1,o:[['House Brew',0],['Iced Tea',0],['Soda',0],['Lemonade',0]]},{k:'size',n:'Drink size',o:[['16oz',0],['20oz',1]]}]},
+ 'Roll & Brew':{base:4,g:[{k:'roll',n:'Cinnamon roll',req:1,o:[['Mini',0],['Medium',1]]},{k:'drink',n:'Drink',req:1,o:[['House Brew',0],['Latte',1]]},G_SIZE,G_TEMP,G_MILK]}
+};
+var optSel={};
+function optLock(name,s){var g=OPTS[name].g.filter(function(x){return x.k==='drink';})[0];return g&&s.drink!=null?(g.o[s.drink][2]||null):null;}
+/* One place turns the picks into a price and the line the bar reads on the ticket. */
+function optResult(name,s){
+ var price=OPTS[name].base,miss=[],v={},lock=optLock(name,s);
+ OPTS[name].g.forEach(function(g){
+  var i=s[g.k];if(i==null){if(g.req){miss.push(g.n.toLowerCase());return;}i=0;}
+  if(g.k==='temp'&&lock)i=lock==='iced'?1:0;
+  price+=g.o[i][1];v[g.k]={i:i,t:g.o[i][0]};
+ });
+ var a=[];
+ if(v.roll)a.push(v.roll.t+' roll');
+ if(v.meat)a.push(v.meat.t);
+ if(v.chili&&v.chili.i)a.push('Green Chili');
+ if(v.s1&&v.s2)a.push(v.s1.i===v.s2.i?'2 '+v.s1.t+' slices':[v.s1,v.s2].sort(function(x,y){return x.i-y.i;}).map(function(x){return '1 '+x.t;}).join(' + ')+' slice');
+ if(v.drink)a.push((v.size?v.size.t+' ':'')+(v.temp?v.temp.t+' ':'')+v.drink.t);
+ if(v.milk&&v.milk.i)a.push(v.milk.t);
+ return {price:price,miss:miss,mod:a.join(', ')};
+}
+function optHtml(name){
+ var s=optSel[name]||(optSel[name]={}),lock=optLock(name,s),r=optResult(name,s);
+ return OPTS[name].g.map(function(g,gi){
+  var cur=s[g.k];if(cur==null&&!g.req)cur=0;if(g.k==='temp'&&lock)cur=lock==='iced'?1:0;
+  return '<fieldset class="mog'+(s._try&&g.req&&s[g.k]==null?' need':'')+'"><legend>'+g.n+(g.req&&s[g.k]==null?' &middot; pick one':'')+'</legend><div>'+g.o.map(function(o,oi){
+   return '<button type="button" class="msz'+(cur===oi?' on':'')+'" aria-pressed="'+(cur===oi)+'"'+(g.k==='temp'&&lock&&cur!==oi?' disabled':'')+' data-g="'+gi+'" data-o="'+oi+'">'+o[0]+(o[1]?' +'+(o[1]<1?(o[1]*100)+'&cent;':'$'+priceDisp(o[1])):'')+'</button>';
+  }).join('')+'</div></fieldset>';
+ }).join('')+'<button type="button" class="moadd'+(r.miss.length?' wait':'')+'">'+(r.miss.length?'Still to pick: '+r.miss.join(', '):'Add to order &middot; $'+r.price.toFixed(2))+'</button>';
+}
+function optPaint(row,name){row.querySelector('.mopts').innerHTML=optHtml(name);}
+function optClick(ev,box){
+ ev.stopPropagation();var b=ev.target.closest('button');if(!b)return;
+ var row=box.closest('.mrow'),name=menuPlain(MENU[+row.dataset.ci].items[+row.dataset.ii][0]),s=optSel[name];
+ if(b.classList.contains('moadd')){
+  var r=optResult(name,s);
+  if(r.miss.length){s._try=1;optPaint(row,name);var n=box.querySelector('.mog.need button');if(n)n.focus();return;}
+  add(name,r.mod,r.price,b);optSel[name]={};row.classList.remove('szopen');row.querySelector('.madd').focus({preventScroll:true});return;
+ }
+ var gi=+b.dataset.g,oi=+b.dataset.o;s[OPTS[name].g[gi].k]=oi;optPaint(row,name);
+ var f=box.querySelector('[data-g="'+gi+'"][data-o="'+oi+'"]');if(f)f.focus({preventScroll:true});
 }
 function menuQtyFor(name,szLabel){var n=0;for(var i=0;i<cart.length;i++){if(cart[i].name===name&&(szLabel==null||cart[i].mod===szLabel))n+=(cart[i].qty||1);}return n;}
 function menuAdd(ci,ii,si,el){var it=MENU[ci].items[ii],sz=sizesFor(MENU[ci].c,it)[si];add(menuPlain(it[0]),menuPlain(sz[0]),sz[1],el);}
@@ -1253,12 +1322,12 @@ function syncMenuQtys(){
   });
  });
 }
-function menuPlus(ev,ci,ii,el){ev.stopPropagation();var it=MENU[ci].items[ii],szs=sizesFor(MENU[ci].c,it);if(szs.length===1){menuAdd(ci,ii,0,el);return;}var row=el.closest('.mrow');document.querySelectorAll('.mrow.szopen').forEach(function(r){if(r!==row)r.classList.remove('szopen');});row.classList.toggle('szopen');}
+function menuPlus(ev,ci,ii,el){ev.stopPropagation();var it=MENU[ci].items[ii],szs=sizesFor(MENU[ci].c,it),on=menuPlain(it[0]);if(OPTS[on])optPaint(el.closest('.mrow'),on);else if(szs.length===1){menuAdd(ci,ii,0,el);return;}var row=el.closest('.mrow');document.querySelectorAll('.mrow.szopen').forEach(function(r){if(r!==row)r.classList.remove('szopen');});row.classList.toggle('szopen');}
 function setMenuCat(i){menuCat=i;document.querySelectorAll('#menuTabs .mtab').forEach(function(t,j){t.classList.toggle('on',j===i);});document.querySelectorAll('#menuCols > .mcat').forEach(function(c,j){c.classList.toggle('off',j!==i);});}
 $('#menuTabs').innerHTML=MENU.map(function(cat,i){return '<button class="mtab'+(i===menuCat?' on':'')+'" onclick="setMenuCat('+i+')">'+cat.c.replace('&#9889; ','')+'</button>';}).join('');
 $('#menuCols').innerHTML=MENU.map(function(cat,ci){return '<div class="mcat'+(ci===menuCat?'':' off')+'"><h3>'+cat.c+'</h3>'+cat.items.map(function(it,ii){
  var szs=sizesFor(cat.c,it);
- var szh=szs.length>1?'<div class="msizes">'+szs.map(function(sz,si){return '<button class="msz" onclick="event.stopPropagation();menuAdd('+ci+','+ii+','+si+',this)">'+(sz[0]||'One size')+' &middot; $'+priceDisp(sz[1])+'</button>';}).join('')+'</div>':'';
+ var szh=OPTS[menuPlain(it[0])]?'<div class="mopts" onclick="optClick(event,this)"></div>':szs.length>1?'<div class="msizes">'+szs.map(function(sz,si){return '<button class="msz" onclick="event.stopPropagation();menuAdd('+ci+','+ii+','+si+',this)">'+(sz[0]||'One size')+' &middot; $'+priceDisp(sz[1])+'</button>';}).join('')+'</div>':'';
  return '<div class="mrow" data-ci="'+ci+'" data-ii="'+ii+'" onclick="this.classList.toggle(\'open\')"><div class="top"><span class="n">'+it[0]+'</span><span class="lead"></span><span class="p">'+it[1]+'</span><button class="madd" onclick="menuPlus(event,'+ci+','+ii+',this)">+ Add</button></div><div class="eq">'+it[2]+'</div><div class="exp">'+it[3]+'</div>'+szh+'</div>';
 }).join('')+'</div>';}).join('');
 
