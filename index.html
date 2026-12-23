@@ -1330,14 +1330,18 @@ function coErrHide(){$('#coErr').style.display='none';}
 function denverNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Denver'}));}
 /* Written in two places before this, so one was always going to go stale. */
 var HOURS_TEXT='Tue-Sat 8am-2pm';
-function isOpen(){var d=denverNow(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60;return w>=2&&w<=6&&h>=8&&h<14;}
+/* Days we are closed that the weekly schedule does not know about. Keep in step with
+   CLOSED_DATES in netlify/functions/process-order.js, which refuses the charge. */
+var CLOSED_DATES={'2026-12-25':'Christmas Day','2027-01-01':"New Year's Day"};
+function holidayToday(){var d=denverNow();return CLOSED_DATES[d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)]||'';}
+function isOpen(){if(holidayToday())return false;var d=denverNow(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60;return w>=2&&w<=6&&h>=8&&h<14;}
 var TESTMODE=/[?&]test=1/.test(location.search);
 var OPEN_OVERRIDE=false; /* was true for the 8/16 Square connection test; ?test=1 still bypasses for testing */
-function updateOpen(){var el=$('#openStatus'),t=$('#openTxt'),cn=$('#closedNote'),cb=$('#checkoutBtn'),op=isOpen();if(el&&t){if(op){el.classList.remove('closed');t.innerHTML='Open now &middot; pickup ~10 min';}else{el.classList.add('closed');t.innerHTML='Closed &middot; open Tue&ndash;Sat 8am&ndash;2pm';}}if(cn)cn.style.display=(op||TESTMODE||OPEN_OVERRIDE)?'none':'block';if(cb)cb.style.opacity=(op||TESTMODE||OPEN_OVERRIDE)?'':'0.45';}
+function updateOpen(){var el=$('#openStatus'),t=$('#openTxt'),cn=$('#closedNote'),cb=$('#checkoutBtn'),op=isOpen(),hol=holidayToday();if(el&&t){if(op){el.classList.remove('closed');t.innerHTML='Open now &middot; pickup ~10 min';}else{el.classList.add('closed');t.innerHTML=hol?'Closed today for '+hol:'Closed &middot; open Tue&ndash;Sat 8am&ndash;2pm';}}if(cn){if(!cn.dataset.usual)cn.dataset.usual=cn.innerHTML;cn.innerHTML=hol?'&#9889; We\'re closed today for '+hol+'. Online ordering is open Tue&ndash;Sat 8am&ndash;2pm.':cn.dataset.usual;}if(cn)cn.style.display=(op||TESTMODE||OPEN_OVERRIDE)?'none':'block';if(cb)cb.style.opacity=(op||TESTMODE||OPEN_OVERRIDE)?'':'0.45';}
 updateOpen();setInterval(updateOpen,60000);
 function checkout(){
  if(!cart.length)return;
- if(!isOpen()&&!TESTMODE&&!OPEN_OVERRIDE){toast('We\'re closed. Open '+HOURS_TEXT+'.');return;}
+ if(!isOpen()&&!TESTMODE&&!OPEN_OVERRIDE){var hol=holidayToday();toast(hol?'We\'re closed today for '+hol+'.':'We\'re closed. Open '+HOURS_TEXT+'.');return;}
  $('#cartMain').style.display='none';var dn0=$('#coDone');if(dn0){dn0.style.display='none';dn0.innerHTML='';}$('#coPanel').style.display='block';
  var pb0=$('#coPay');pb0.style.pointerEvents='';pb0.textContent='Pay '+$('#tot').textContent;
  initSquare().catch(function(e){coErrShow(e.message);});
