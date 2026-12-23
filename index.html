@@ -682,7 +682,7 @@ function phTrack(n,p){try{if(window.posthog)posthog.capture(n,p||{});}catch(e){}
     <div><h4>Hours</h4><p>Tue&ndash;Sat 8a&ndash;2p</p><p>Closed Sun &amp; Mon</p></div>
     <div><h4>Order</h4><a onclick="scrollTo2('#current')">Wired to Order</a><a href="#build">Build a drink</a><a href="#menu">See the menu</a></div>
   </div>
-  <div class="wrap fbot"><span>&copy; 2026 Wired Coffee Co. &middot; a Fundamental Needs project</span><span>Prototype &middot; ordering powered by Wix</span></div>
+  <div class="wrap fbot"><span>&copy; 2026 Wired Coffee Co. &middot; a Fundamental Needs project</span><span>Payments by Square</span></div>
 </footer>
 
 <div class="scrim" id="scrim" onclick="closeCart()"></div>
@@ -749,7 +749,7 @@ var DRINKS={
  'cold-brew':{name:'Cold Brew',persona:'The Slow Burn',aura:'#3A6DF0',tagline:'Cool, patient, sustained.',spec:['Current HIGH','~95mg','Iced'],addPrice:4},
  'espresso':{name:'Espresso',persona:'The Live Wire',aura:'#C9922E',tagline:'Max voltage, zero filler.',spec:['Current MAX','~75mg/shot','Hot'],addPrice:2},
  'latte':{name:'Latte',persona:'The Smooth Operator',aura:'#B98E4A',tagline:'Easy, balanced, everybody’s friend.',spec:['Current MED','~75mg','Hot / Iced'],addPrice:4},
- 'mocha':{name:'Mocha',persona:'The Charmer',aura:'#C0685A',tagline:'Sweet, social, impossible not to like.',spec:['Current MED','~75mg','Hot / Iced'],addPrice:4},
+ 'mocha':{name:'Mocha',persona:'The Charmer',aura:'#C0685A',tagline:'Sweet, social, impossible not to like.',spec:['Current MED','~75mg','Hot / Iced'],addPrice:4.5},
  'breve':{name:'Breve',persona:'The Maximalist',aura:'#D9A441',tagline:'Richest cup on the board.',spec:['Current MED','~75mg','Hot'],addPrice:4.5},
  'cortado':{name:'Cortado',persona:'The Precisionist',aura:'#6C8CA6',tagline:'Dialed in to the gram.',spec:['Current MED-HIGH','~75mg','Hot'],addPrice:4},
  'tea':{name:'Tea',persona:'The Steady Signal',aura:'#8FA98A',tagline:'Calm, analog, unhurried.',spec:['Current LOW','~30mg','Hot / Iced'],addPrice:2},
@@ -758,7 +758,7 @@ var DRINKS={
  'nutty-professor':{name:'Nutty Professor',persona:'The Tinkerer',aura:'#A97B4F',tagline:'Inventive and a little nutty.',spec:['Current MED','~75mg','Hot'],addPrice:5},
  'maple-byte':{name:'Maple Byte',persona:'The Sweet Hacker',aura:'#C98A3C',tagline:'Maple, cinnamon, clever.',spec:['Current MED','~75mg','Hot'],addPrice:5},
  'flow-state':{name:'The Flow State',persona:'The Flow State',aura:'#7A6CE0',tagline:'Headphones in, world out.',spec:['Current HIGH','~150mg','Hot / Iced'],addPrice:5}};
-var SEED={'house-brew':{base:'House Brew',milk:'Whole',syrup:null,temp:'hot'},'cold-brew':{base:'Cold Brew',milk:'Whole',syrup:null,temp:'iced'},'espresso':{base:'Espresso',milk:'Black',syrup:null,temp:'hot'},'latte':{base:'Latte',milk:'Whole',syrup:null,temp:'hot'},'mocha':{base:'Mocha',milk:'Whole',syrup:'Dark Chocolate',temp:'hot'},'breve':{base:'Breve',milk:'Half n\' Half',syrup:null,temp:'hot'},'cortado':{base:'Cortado',milk:'Whole',syrup:null,temp:'hot'},'tea':{base:'Tea',milk:'Black',syrup:null,temp:'hot'},'matcha':{base:'Matcha',milk:'Oat',syrup:null,temp:'iced'},'chai':{base:'Chai',milk:'Whole',syrup:null,temp:'hot'},'nutty-professor':{base:'Latte',milk:'Almond',syrup:'Hazelnut',temp:'hot'},'maple-byte':{base:'Latte',milk:'Whole',syrup:'Maple',temp:'hot'},'flow-state':{base:'Latte',milk:'Oat',syrup:'Vanilla',temp:'iced'}};
+var SEED={'house-brew':{base:'House Brew',milk:'Whole',syrup:null,temp:'hot'},'cold-brew':{base:'Cold Brew',milk:'Whole',syrup:null,temp:'iced'},'espresso':{base:'Espresso',milk:'Black',syrup:null,temp:'hot'},'latte':{base:'Latte',milk:'Whole',syrup:null,temp:'hot'},'mocha':{base:'Mocha',milk:'Whole',syrup:null,temp:'hot'},'breve':{base:'Breve',milk:'Half n\' Half',syrup:null,temp:'hot'},'cortado':{base:'Cortado',milk:'Whole',syrup:null,temp:'hot'},'tea':{base:'Tea',milk:'Black',syrup:null,temp:'hot'},'matcha':{base:'Matcha',milk:'Oat',syrup:null,temp:'iced'},'chai':{base:'Chai',milk:'Whole',syrup:null,temp:'hot'},'nutty-professor':{base:'Latte',milk:'Almond',syrup:'Hazelnut',temp:'hot'},'maple-byte':{base:'Latte',milk:'Whole',syrup:'Maple',temp:'hot'},'flow-state':{base:'Latte',milk:'Oat',syrup:'Vanilla',temp:'iced'}};
 var SIGNATURES=['flow-state','nutty-professor','maple-byte'];
 var PRIORITY=['flow-state','nutty-professor','maple-byte','cortado','latte','mocha','breve','cold-brew','matcha','chai','espresso','house-brew','tea'];
 function pickWinner(s){var max=Math.max.apply(null,Object.keys(s).map(function(k){return s[k];}));var tied=Object.keys(s).filter(function(k){return s[k]===max;});if(tied.length===1)return tied[0];var sig=SIGNATURES.filter(function(k){return tied.indexOf(k)>-1;});var pool=sig.length?sig:tied;pool.sort(function(a,b){return PRIORITY.indexOf(a)-PRIORITY.indexOf(b);});return pool[0];}
@@ -834,7 +834,7 @@ var WHEEL_PROFILE={
 Object.assign(DRINKS,{
  'prickly-palmer':{name:'Prickly Palmer',persona:'The Desert Volt',aura:'#D95A8F',tagline:'Prickly pear, lemonade, Navajo black tea.',spec:['Caffeine-light','Iced','12/16/20oz'],addPrice:5},
  'lemonade':{name:'Lemonade',persona:'The Recharger',aura:'#E8D24C',tagline:'Fresh squeeze, zero volts.',spec:['Caffeine-free','Iced','Regular or prickly pear'],addPrice:2.5},
- 'lemonade-prickly':{name:'Prickly Pear Lemonade',persona:'The Pink Signal',aura:'#E06A9F',tagline:'Desert-pink and cold.',spec:['Caffeine-free','Iced','12/16/20oz'],addPrice:2.5},
+ 'lemonade-prickly':{name:'Prickly Pear Lemonade',persona:'The Pink Signal',aura:'#E06A9F',tagline:'Desert-pink and cold.',spec:['Caffeine-free','Iced','12/16/20oz'],addPrice:3},
  'circuit-berry':{name:'Circuit Berry Smoothie',persona:'The Full Spectrum',aura:'#B04A8F',tagline:'Strawberry, blueberry, raspberry, banana.',spec:['Caffeine-free','Iced','Dairy-free on request'],addPrice:5.5},
  'maker-mango':{name:'Maker Mango Smoothie',persona:'The Tropic Current',aura:'#E8A24C',tagline:'Mango, pineapple, peach.',spec:['Caffeine-free','Iced','Dairy-free on request'],addPrice:5.5},
  'pink-prototype':{name:'Pink Prototype Smoothie',persona:'The Prototype',aura:'#E58FB4',tagline:'Strawberry and banana, version one.',spec:['Caffeine-free','Iced','Dairy-free on request'],addPrice:5.5},
@@ -1070,7 +1070,7 @@ function wheelTicketNote(w,size){
 function wheelSizes(w){
  if(w==='espresso')return [['Single',0],['Double',2]];
  if(w==='cortado'||w==='the-kernel'||w==='honeycomb')return [['12 oz',0]];
- if(w==='lemonade'||w==='lemonade-prickly')return [['12 oz',0],['16 oz',0.5],['20 oz',1]];
+ if(w==='lemonade')return [['12 oz',0],['16 oz',0.5],['20 oz',1]];
  return [['12 oz',0],['16 oz',1],['20 oz',2]];
 }
 function inventSizes(){var b=inventComp().base;if(b==='Espresso'||b==='Cortado')return [['12 oz',0]];if(b==='Lemonade')return [['12 oz',0],['16 oz',0.5],['20 oz',1]];return [['12 oz',0],['16 oz',1],['20 oz',2]];}
@@ -1107,7 +1107,7 @@ function inventTweak(){var c=inventComp();sel.base=c.base;sel.milk=c.milk;sel.sy
 buildWheel();resolveWheel();
 
 /* ===== BUILDER ===== */
-var BASES={'Latte':4,'Mocha':4,'Cold Brew':4,'Cortado':4,'Matcha':4,'Chai':4,'House Brew':3,'Espresso':2,'Breve':4.5,'Americano':3.5,'Cappuccino':4,'Tea':2,'Smoothie':5.5,'Lemonade':2.5};
+var BASES={'Latte':4,'Mocha':4.5,'Cold Brew':4,'Cortado':4,'Matcha':4,'Chai':4,'House Brew':3,'Espresso':2,'Breve':4.5,'Americano':3.5,'Cappuccino':4,'Tea':2,'Smoothie':5.5,'Lemonade':2.5};
 var MILKS=['Whole','Half n\' Half','Almond','Oat','Soy','Black'];
 var SYRUPS=['Maple','Vanilla','Hazelnut','Caramel','Honey','Dark Chocolate','White Chocolate'];
 var BASE_VIS={
@@ -1132,7 +1132,7 @@ var STRENGTH={
  'Americano':{unit:'shots',scale:['1 shot','2 shots','3 shots'],def:0,priceStep:1.00,mg:[75,150,225],cup:'mug'},
  'Cappuccino':{unit:'shots',scale:['1 shot','2 shots'],def:0,priceStep:1.00,mg:[75,150],cup:'tallmilk'},
  'Smoothie':{unit:'blend',scale:['Berry blend','Mango blend','Peach blend','Green blend'],def:0,priceStep:0,mg:[0,0,0,0],cup:'blender'},
- 'Lemonade':{unit:'style',scale:['Classic','Prickly pear'],def:0,priceStep:0,mg:[0,0],cup:'icedtall'}};
+ 'Lemonade':{unit:'style',scale:['Classic','Prickly pear'],def:0,priceStep:0.50,mg:[0,0],cup:'icedtall'}};
 /* Every base already declared its own unit and the control never read it, so a lemonade showed a "Strength" meter reading "Classic" with the real word buried in grey fine print. The label and the caption both come from the unit now. */
 var UNITLBL={shots:['Shots','espresso shots'],concentration:['Concentration','how bold the brew'],strength:['Strength','how strong the pour'],scoops:['Scoops','matcha scoops'],steep:['Steep','how long it steeps'],blend:['Blend','which fruit blend'],style:['Style','which lemonade']};
 var FORCE_TEMP={'Cold Brew':'iced','Espresso':'hot','Cortado':'hot','Breve':'hot','Chai':'hot','Matcha':'iced','Cappuccino':'hot','Smoothie':'iced','Lemonade':'iced'};
@@ -1178,7 +1178,7 @@ function paint(){
 function bindGroup(id,vals,set){var c=$(id).children;for(var i=0;i<c.length;i++){(function(i){c[i].onclick=function(){set(vals[i]);paint();};})(i);}}
 function setTemp(t){var forced=sel.base&&FORCE_TEMP[sel.base];if(forced)return;sel.temp=t;paint();}
 function step(k,d){if(k==='shot'){if(!sel.base)return;var n=STRENGTH[sel.base].scale.length;sel.strength=Math.max(0,Math.min(n-1,sel.strength+d));flare();}else if(k==='xshot'){if(!canShot(sel.base))return;sel.shot=Math.max(0,Math.min(2,sel.shot+d));flare();if(navigator.vibrate)navigator.vibrate([8,18,8]);}else{sel.pump=Math.max(0,Math.min(4,sel.pump+d));}tick2();paint();}
-function price(){if(!sel.base)return null;var cfg=STRENGTH[sel.base];var up=(sel.size==='Large'?1:(sel.size==='XL'?2:0));if(sel.base==='Lemonade')up=up/2;var p=BASES[sel.base]+up;p+=sel.strength*cfg.priceStep;if(sel.milk!=='Whole'&&sel.milk!=='Black'&&sel.base!=='Smoothie')p+=0.5;if(sel.syrup)p+=0.5;p+=Math.max(0,sel.pump-1)*0.5;p+=sel.shot*1;return p;}
+function price(){if(!sel.base)return null;var cfg=STRENGTH[sel.base];var up=(sel.size==='Large'?1:(sel.size==='XL'?2:0));if(sel.base==='Lemonade'&&!sel.strength)up=up/2;var p=BASES[sel.base]+up;p+=sel.strength*cfg.priceStep;if(sel.milk!=='Whole'&&sel.milk!=='Black'&&sel.base!=='Smoothie')p+=0.5;if(sel.syrup)p+=0.5;p+=Math.max(0,sel.pump-1)*0.5;p+=sel.shot*1;return p;}
 function recipe(){if(!sel.base)return 'Pick a base to begin';var cfg=STRENGTH[sel.base];var sn=shotName(sel.base,sel.shot);var a=[];a.push(cfg.scale[sel.strength]);if(sel.milk!=='Black')a.push(sel.milk);a.push(sn||((sel.temp==='iced'?'Iced ':'')+sel.base));if(sel.shot&&!sn)a.push('+'+sel.shot+' shot');if(sel.syrup)a.push('+ '+sel.syrup);if(sel.syrup&&sel.pump>=1)a.push('('+sel.pump+' pump'+(sel.pump>1?'s':'')+')');if(sel.size==='Large')a.push('16oz');if(sel.size==='XL')a.push('20oz');return a.join(' ');}
 function calc(){var p=price();$('#recipe').textContent=recipe();var pe=$('#bPrice'),ab=$('#addBuild');if(p===null){pe.innerHTML='$&ndash;.&ndash;&ndash;';ab.style.opacity=.5;ab.style.pointerEvents='none';}else{pe.textContent='$'+p.toFixed(2);ab.style.opacity=1;ab.style.pointerEvents='auto';}}
 function setSyrupBands(n){var floor=TOPY+H,h='';for(var i=0;i<4;i++){var y=floor-8-(i*9);h+='<rect x="80" y="'+y+'" width="140" height="8" fill="'+(SYRUP_COL[sel.syrup]||'#D9C79E')+'" opacity="'+(i<n?0.92:0)+'" style="transition:opacity .35s '+(i*0.05)+'s"/>';}$('#syrup').innerHTML=h;}
@@ -1219,20 +1219,22 @@ paint();
 /* ===== MENU ===== */
 var MENU=[
  {c:'&#9889; Signature Drinks',items:[['Nutty Professor','5 / 6 / 7','Espresso + almond milk + hazelnut + cocoa','12/16/20oz &middot; <b>Med</b> &middot; 75mg'],['Maple Byte','5 / 6 / 7','Espresso + whole milk + maple + cinnamon','12/16/20oz &middot; <b>Med</b>'],['Flow State','5 / 6 / 7','2x espresso + oat + banana bread syrup','12/16/20oz &middot; <b>High current</b> &middot; 150mg'],['Prickly Palmer','5 / 6 / 7','Prickly pear + lemonade + Navajo black tea','12/16/20oz &middot; caffeine-light']]},
- {c:'&#9889; Coffee &amp; Espresso',items:[['House Brew','3 / 4 / 5','Daily drip','12/16/20oz &middot; <b>Power Hour pick</b>'],['Cold Brew','4 / 5 / 6','Slow-steeped, smooth','Iced &middot; <b>High current</b> &middot; Power Hour pick'],['Latte','4 / 5 / 6','Espresso + steamed milk','Hot/Iced'],['Mocha','4 / 5 / 6','Espresso + chocolate + milk','Hot/Iced'],['Breve','4.5 / 5.5 / 6.5','Espresso + half &amp; half','Hot &middot; rich'],['Americano','3.5 / 4.5 / 5.5','Espresso + hot water','Hot &middot; clean'],['Cappuccino','4 / 5','Espresso + foamed milk','12/16oz'],['Cortado','4','Equal parts espresso + milk','12oz'],['Espresso','2 / 4','Pulled fresh, all day','Single / Double &middot; <b>Max</b>']]},
- {c:'&#9889; Sippers',items:[['Tea','2 / 3 / 4','Navajo, black, or green','Hot/Iced &middot; Power Hour pick'],['Matcha','4 / 5 / 6','Whisked matcha','Hot/Iced'],['Chai','4 / 5 / 6','Spiced black tea + milk','Hot/Iced'],['Lemonade','2.5 / 3 / 3.5','Regular or prickly pear','Power Hour pick'],['Soda','2.5','Assorted','Power Hour pick'],['Rize Fuel Energy','2.5','16oz can','Grab &amp; go']]},
+ {c:'&#9889; Seasonal',items:[['Peppermint Latte','5 / 6 / 7','Espresso + peppermint + steamed milk','Hot/Iced'],['Peppermint Mocha','5.5 / 6.5 / 7.5','Espresso + chocolate + peppermint + steamed milk','Hot/Iced'],['Wired &amp; Spiced Pumpkin Latte','5 / 6 / 7','2x espresso + housemade spiced pumpkin syrup + whole milk + cinnamon','12/16/20oz'],['Salted Caramel Brev&eacute;','5 / 6 / 7','Espresso + half n&rsquo; half + salted caramel + cinnamon','12/16/20oz'],['Pecan Maple Byte','5.5 / 6.5 / 7.5','Espresso + whole milk + maple + candied pecans + cinnamon','12/16/20oz &middot; contains nuts'],['Not Your Doddy &ndash; Din&eacute; Toddy','4 / 5 / 6','Hot Navajo tea + lemon + cinnamon + agave','Non-alcoholic']]},
+ {c:'&#9889; Coffee &amp; Espresso',items:[['House Brew','3 / 4 / 5','Daily drip','12/16/20oz &middot; <b>Power Hour pick</b>'],['Cold Brew','4 / 5 / 6','Slow-steeped, smooth','Iced &middot; <b>High current</b> &middot; Power Hour pick'],['Latte','4 / 5 / 6','Espresso + steamed milk','Hot/Iced'],['Mocha','4.5 / 5.5 / 6.5','Espresso + chocolate + milk','Hot/Iced'],['Breve','4.5 / 5.5 / 6.5','Espresso + half &amp; half','Hot &middot; rich'],['Americano','3.5 / 4.5 / 5.5','Espresso + hot water','Hot &middot; clean'],['Cappuccino','4 / 5','Espresso + foamed milk','12/16oz'],['Cortado','4','Equal parts espresso + milk','12oz'],['Espresso','2 / 4 / 6','Pulled fresh, all day','Single / Double / Triple &middot; <b>Max</b>',['Single','Double','Triple']],['Espresso Macchiato','2.5 / 4.5 / 6.5','Espresso + dollop of milk foam','Single / Double / Triple',['Single','Double','Triple']],['Flat White','4.5 / 5.5','Double ristretto + velvety whole milk','12/16oz'],['Caramel Macchiato','4.5 / 5.5 / 6.5','Espresso + vanilla + steamed milk + caramel drizzle','Hot/Iced'],['Red Eye','4 / 5 / 6','House brew + 1 espresso shot','12/16/20oz']]},
+ {c:'&#9889; Sippers',items:[['Tea','2 / 3 / 4','Navajo, black, or green','Hot/Iced &middot; Power Hour pick'],['Matcha','4 / 5 / 6','Whisked matcha','Hot/Iced'],['Chai','4 / 5 / 6','Spiced black tea + milk','Hot/Iced'],['Dirty Chai','5 / 6 / 7','Chai latte + 1 espresso shot','12/16/20oz'],['London Fog','4 / 5 / 6','Earl Grey + vanilla + steamed milk','Hot/Iced'],['Hot Chocolate','3 / 4 / 5','Rich chocolate + steamed milk','Hot/Iced'],['Steamer','2.5 / 3.5 / 4.5','Steamed milk + your choice of syrup','Tell us the syrup in your order notes'],['Lemonade','2.5 / 3 / 3.5','Classic lemonade','12/16/20oz &middot; Power Hour pick'],['Prickly Pear Lemonade','3 / 4 / 5','Lemonade + prickly pear','12/16/20oz'],['Soda','2.5','Assorted','Power Hour pick'],['Rize Fuel Energy','2.5','16oz can','Grab &amp; go']]},
  {c:'&#9889; Smoothies',items:[['Circuit Berry','5.5 / 6.5 / 7.5','Strawberry + blueberry + raspberry + banana','Dairy-free on request'],['Maker Mango','5.5 / 6.5 / 7.5','Mango + pineapple + peach','Dairy-free on request'],['Pink Prototype','5.5 / 6.5 / 7.5','Strawberry + banana','Dairy-free on request'],['Peach Paradise','5.5 / 6.5 / 7.5','Peach + mango + orange','Dairy-free on request'],['Green Machine','5.5 / 6.5 / 7.5','Spinach + mango + pineapple + banana','Dairy-free on request'],['Java Jolt','6 / 7 / 8','Espresso + banana + chocolate + peanut butter','The caffeinated one']]},
  {c:'&#9889; Pizza',items:[['Cheese','3.5 / 13','Slice or 16&quot; whole','Power Hour pick (slice)'],['Pepperoni','4 / 15','Slice or 16&quot; whole','Slice or whole'],['Specialty','5 / 18','Ask what today&rsquo;s is','Slice or 16&quot; whole']]},
- {c:'&#9889; Bagels &amp; Bakery',items:[['Bagel &amp; Cream Cheese','3.5','Fresh bagel + cream cheese','Toasted'],['Breakfast Bagel','6.5','Egg + cheese + bacon or sausage','The morning fix'],['Double Chocolate Espresso Cookie','3','Baked fresh','Has espresso in it'],['Chocolate Chip Cookie','3','Baked fresh','A classic']]},
- {c:'&#9889; Combos',items:[['Maker&rsquo;s Lunch','10','2 pizza slices + 16oz drink','House brew, iced tea, soda, or lemonade'],['Jump Start','8','Breakfast bagel + 12oz house brew or tea','The opener'],['Quick Byte','5','Bagel &amp; cream cheese + 12oz house brew or tea','In and out']]}];
+ {c:'&#9889; Bagels &amp; Bakery',items:[['Bagel &amp; Cream Cheese','3.5','Fresh bagel + cream cheese','Toasted'],['Breakfast Bagel','6.5','Egg + cheese + bacon or sausage','The morning fix'],['Double Chocolate Espresso Cookie','3','Baked fresh','Has espresso in it'],['Chocolate Chip Cookie','3','Baked fresh','A classic'],['Cinnamon Roll','1.5 / 3','Warm, with icing','Mini / Medium',['Mini','Medium']],['Snickerdoodle Cookie','1.5','Cinnamon sugar cookie','Grab &amp; go'],['Banana Chocolate Chunk Muffin','3','Banana + chocolate chunks','Grab &amp; go'],['Cinnamon Sugar &amp; Apple Muffin','3','Apple + cinnamon sugar','Grab &amp; go'],['Strawberry Cheese Strudel Stick','2','Strawberry + cheese filling','Grab &amp; go']]},
+ {c:'&#9889; Combos',items:[['Maker&rsquo;s Lunch','10','2 pizza slices + 16oz drink','House brew, iced tea, soda, or lemonade'],['Jump Start','8','Breakfast bagel + 12oz house brew or tea','The opener'],['Quick Byte','5','Bagel &amp; cream cheese + 12oz house brew or tea','In and out'],['Roll &amp; Brew','4 / 5 / 5 / 6','Cinnamon roll + 12oz house brew or latte','Mini or medium roll &middot; latte +$1',['Mini + house brew','Medium + house brew','Mini + latte','Medium + latte']]]}];
 var menuCat=0;
 function menuPlain(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;}
 function priceDisp(v){return v%1===0?String(v):v.toFixed(2);}
 function sizesFor(catName,it){
  var ps=String(it[1]).split('/').map(function(x){return parseFloat(x);}).filter(function(x){return isFinite(x);});
+ /* A row can name its own sizes in a fifth slot, in price order. */
+ if(it[4])return ps.map(function(p,i){return [it[4][i],p];});
  if(ps.length<=1)return [['',ps[0]||0]];
  if(catName.indexOf('Pizza')>-1)return [['Slice',ps[0]],['16&quot; whole',ps[1]]];
- if(menuPlain(it[0])==='Espresso')return [['Single',ps[0]],['Double',ps[1]]];
  var lb=['12 oz','16 oz','20 oz'];
  return ps.map(function(p,i){return [lb[i]||'',p];});
 }
