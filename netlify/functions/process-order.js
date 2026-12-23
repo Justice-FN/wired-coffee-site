@@ -32,12 +32,19 @@ const CLOSED_DATES = {
   '2026-12-25': 'Christmas Day',
   '2027-01-01': "New Year's Day"
 };
-function holidayToday() {
-  const parts = {};
+// Why we are closed right now, or '' when open. Tue-Sat 8am-2pm in Cortez, the same
+// hours as isOpen in index.html.
+function closedReason() {
+  const p = {};
   new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
-  return CLOSED_DATES[parts.year + '-' + parts.month + '-' + parts.day] || '';
+    timeZone: 'America/Denver', weekday: 'short', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', hourCycle: 'h23'
+  }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  const holiday = CLOSED_DATES[p.year + '-' + p.month + '-' + p.day];
+  if (holiday) return "We're closed today for " + holiday + '.';
+  const hour = Number(p.hour);
+  const openDay = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat'].includes(p.weekday);
+  return openDay && hour >= 8 && hour < 14 ? '' : "We're closed. Online ordering is open Tue-Sat 8am-2pm.";
 }
 
 // Helper: build a clean JSON response.
@@ -139,11 +146,9 @@ exports.handler = async function(event) {
   if (event.httpMethod === 'OPTIONS') return json(200, {});
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
 
-  // Closed for a holiday: refuse before anything reaches Square
-  const holiday = holidayToday();
-  if (holiday) {
-    return json(403, { error: "We're closed today for " + holiday + '. Your card was not charged.' });
-  }
+  // Closed: refuse before anything reaches Square
+  const closed = closedReason();
+  if (closed) return json(403, { error: closed + ' Your card was not charged.' });
 
   // Validate required env vars
   const accessToken = process.env.SQUARE_ACCESS_TOKEN;
